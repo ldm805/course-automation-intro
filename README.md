@@ -11,7 +11,8 @@
 ├── exercises/                  # 练习，按 exNN_ 编号
 │   ├── ex01_signal_basics/     # 一阶惯性环节 + 滑动平均滤波
 │   ├── ex02_pid/               # 位置式/增量式 PID + 抗积分饱和
-│   └── ex03_serial_frames/     # 串口帧解析 + 超时重传链路
+│   ├── ex03_serial_frames/     # 串口帧解析 + 超时重传链路
+│   └── ex04_step_plot/         # 阶跃响应对比图（matplotlib）
 ├── scripts/
 │   └── dir_report.py           # 统计目录文件后缀分布
 ├── tests/                      # 单元测试，CI 跑的就是这里
@@ -37,6 +38,12 @@ ruff check . && pytest -q
 python scripts/dir_report.py . --top 5
 ```
 
+画阶跃响应对比图（生成到 `outputs/step_response.png`）：
+
+```bash
+python exercises/ex04_step_plot/plot_step.py --save outputs/step_response.png
+```
+
 ## 练习约定
 
 1. 每个练习一个目录，命名 `exNN_主题`，`NN` 从 01 开始。
@@ -59,11 +66,11 @@ pytest --cov --cov-report=html
 # 然后打开 htmlcov/index.html
 ```
 
-当前状态：41 个测试通过，行覆盖率 97.9%。
+当前状态：49 个测试通过，行覆盖率 98.1%。
 
 ## 进度
 
 - [x] ex01 一阶惯性环节与滑动平均滤波
 - [x] ex02 PID（位置式 / 增量式 / 抗积分饱和）
 - [x] ex03 串口数据帧解析（含校验和与丢包重传）
-- [ ] ex04 用 matplotlib 画阶跃响应对比图
+- [x] ex04 用 matplotlib 画阶跃响应对比图
