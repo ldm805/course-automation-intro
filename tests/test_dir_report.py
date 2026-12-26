@@ -25,6 +25,19 @@ def test_suffix_counts(tmp_path: Path) -> None:
     assert counts["(无后缀)"] == 1
 
 
+def test_suffix_counts_ignores_only_dirs_below_root(tmp_path: Path) -> None:
+    project = tmp_path / ".venv" / "project"
+    project.mkdir(parents=True)
+    (project / "main.py").write_text("x", encoding="utf-8")
+    nested = project / "node_modules"
+    nested.mkdir()
+    (nested / "dep.js").write_text("x", encoding="utf-8")
+
+    counts = suffix_counts(project)
+    assert counts[".py"] == 1
+    assert counts[".js"] == 0
+
+
 def test_main_prints_report(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture
 ) -> None:
