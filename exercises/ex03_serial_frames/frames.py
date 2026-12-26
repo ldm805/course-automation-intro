@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 HEADER = b"\xaa\x55"
 HEAD_SIZE = 3  # 帧头 2 字节 + 长度 1 字节
 CRC_SIZE = 2
+FRAME_OVERHEAD = 7  # 帧头 2 + 长度 1 + seq 1 + cmd 1 + CRC 2
 MAX_PAYLOAD = 64
 
 CMD_DATA = 0x01
@@ -94,11 +95,12 @@ class FrameParser:
                 self.dropped_bytes += 1
                 del self._buf[0]
                 continue
-            total = HEAD_SIZE + length + CRC_SIZE
+            total = FRAME_OVERHEAD + length
             if len(self._buf) < total:
                 break
-            body = bytes(self._buf[2 : HEAD_SIZE + length])
-            crc_rx = self._buf[HEAD_SIZE + length] | (self._buf[HEAD_SIZE + length + 1] << 8)
+            body_end = FRAME_OVERHEAD - CRC_SIZE + length
+            body = bytes(self._buf[2:body_end])
+            crc_rx = self._buf[body_end] | (self._buf[body_end + 1] << 8)
             if crc16_modbus(body) != crc_rx:
                 self.crc_errors += 1
                 del self._buf[0]
