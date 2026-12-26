@@ -32,5 +32,5 @@ jobs:
       - name: 代码检查
         run: ruff check .
 
-      - name: 单元测试
-        run: pytest -q
+      - name: 单元测试与覆盖率
+        run: pytest -q --cov --cov-report=term-missing --cov-fail-under=80

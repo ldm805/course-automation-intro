@@ -1,6 +1,6 @@
 [project]
 name = "course-automation-intro"
-version = "0.1.0"
+version = "0.2.0"
 description = "个人练习与工具脚本"
 requires-python = ">=3.10"
 
@@ -15,3 +15,14 @@ target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["exercises", "scripts"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "pragma: no cover",
+]
