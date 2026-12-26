@@ -20,7 +20,7 @@ def suffix_counts(root: Path) -> Counter[str]:
     for path in root.rglob("*"):
         if not path.is_file():
             continue
-        if IGNORE_DIRS.intersection(path.parts):
+        if IGNORE_DIRS.intersection(path.relative_to(root).parts):
             continue
         counts[path.suffix.lower() or "(无后缀)"] += 1
     return counts

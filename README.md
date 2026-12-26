@@ -59,7 +59,7 @@ pytest --cov --cov-report=html
 # 然后打开 htmlcov/index.html
 ```
 
-当前状态：41 个测试通过，行覆盖率 97.9%。
+当前状态：42 个测试通过，行覆盖率 97.9%。
 
 ## 进度
 
