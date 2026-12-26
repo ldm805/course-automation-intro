@@ -2,51 +2,67 @@
 
 [![CI](https://github.com/ldm805/course-automation-intro/actions/workflows/ci.yml/badge.svg)](https://github.com/ldm805/course-automation-intro/actions/workflows/ci.yml)
 
-个人练习与工具脚本仓库。名字沿用了课程标识，实际内容是两个部分：**课程练习的最小实现**（先放一阶惯性环节和滑动平均滤波）和**日常用得上的小工具**。
+个人练习与工具脚本仓库。名字沿用了课程标识，实际内容是两个部分：**课程里用得上的最小实现**（信号环节、PID）和**日常小工具**。
 
 ## 目录结构
 
 ```
 .
-├── exercises/                 # 练习，按 exNN_ 编号，一个主题一个目录
-│   └── ex01_signal_basics/
-│       ├── README.md          # 这一节要做什么、验收标准
-│       └── signal.py          # 参考实现
-├── scripts/                   # 工具脚本
-│   └── dir_report.py          # 统计目录里文件后缀分布
-├── tests/                     # 单元测试，CI 跑的就是这里
-├── .github/workflows/ci.yml   # 推代码自动 lint + 测试
-├── pyproject.toml             # pytest 与 ruff 配置
+├── exercises/                  # 练习，按 exNN_ 编号
+│   ├── ex01_signal_basics/     # 一阶惯性环节 + 滑动平均滤波
+│   └── ex02_pid/               # 位置式/增量式 PID + 抗积分饱和
+├── scripts/
+│   └── dir_report.py           # 统计目录文件后缀分布
+├── tests/                      # 单元测试，CI 跑的就是这里
+├── .github/workflows/ci.yml    # lint + 测试 + 覆盖率门槛
+├── pyproject.toml              # pytest / ruff / coverage 配置
 └── requirements-dev.txt
 ```
 
 ## 快速开始
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+git clone git@github.com:ldm805/course-automation-intro.git
+cd course-automation-intro
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements-dev.txt
 ruff check . && pytest -q
 ```
 
-跑一下工具脚本，看看当前工程都是些什么文件：
+看看当前工程都是些什么文件：
 
 ```bash
-python scripts/dir_report.py .
+python scripts/dir_report.py . --top 5
 ```
 
 ## 练习约定
 
-1. 每个练习一个目录，命名 `exNN_主题`，`NN` 从 01 开始，方便按顺序看。
-2. 练习自己的实现新建文件（例如 `my_solution.py`），不要直接改 `signal.py`，那个是参考答案。
-3. 每个练习配至少一个测试放在 `tests/`，先写测试再写实现，CI 绿了才算过。
-4. 公开展示的代码不写课程真实数据、学生姓名和学号。
+1. 每个练习一个目录，命名 `exNN_主题`，`NN` 从 01 开始。
+2. 自己的实现写进 `my_solution.py` 之类的文件，不要改参考答案。
+3. 每个练习至少配一个测试，CI 绿了才算过。
+4. 公开展示的代码不写学生姓名、学号和真实课程数据。
 
-## 关于 CI
+## CI 与覆盖率
 
-`.github/workflows/ci.yml` 在每次 push 和 PR 时跑一遍：Python 3.10 和 3.12 各建一个环境，`ruff check` 查风格和明显 bug，`pytest` 跑测试。公开仓库使用标准 runner 不消耗额度，可以随便触发。
+`.github/workflows/ci.yml` 在 push 和 PR 时执行，三件事：
 
-## 下一步
+- Python 3.10 与 3.12 双版本矩阵；
+- `ruff check .` 查风格和常见 bug；
+- `pytest --cov --cov-fail-under=80`，**行覆盖率低于 80% 直接失败**并打印未覆盖行号。
 
-- [ ] 补 ex02：PID 位置式/增量式实现与对比
-- [ ] 补 ex03：串口数据帧解析
-- [ ] 用 `pytest-cov` 出一份覆盖率报告
+公开仓库用标准 runner 不消耗额度，可以随便触发。看 HTML 报告：
+
+```bash
+pytest --cov --cov-report=html
+# 然后打开 htmlcov/index.html
+```
+
+当前状态：22 个测试通过，行覆盖率 95.9%。
+
+## 进度
+
+- [x] ex01 一阶惯性环节与滑动平均滤波
+- [x] ex02 PID（位置式 / 增量式 / 抗积分饱和）
+- [ ] ex03 串口数据帧解析（含校验和与丢包重传）
+- [ ] ex04 用 matplotlib 画阶跃响应对比图
